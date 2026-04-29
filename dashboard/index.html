@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>CEX Dashboard · Day 0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --card: #16161a;
+    --border: #2a2a30;
+    --text: #e4e4e7;
+    --dim: #71717a;
+    --accent: #f59e0b;
+    --green: #10b981;
+    --red: #ef4444;
+    --blue: #60a5fa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.55;
+    padding: 16px;
+    overflow: hidden;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr 1fr auto;
+    gap: 12px;
+    height: calc(100vh - 32px);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .header { grid-column: 1 / -1; }
+  .footer { grid-column: 1 / -1; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 18px;
+    overflow: hidden;
+  }
+  .label {
+    color: var(--dim);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  h1, h2 {
+    font-weight: 500;
+  }
+  .header h1 {
+    font-size: 18px;
+    color: var(--text);
+  }
+  .header .meta {
+    color: var(--dim);
+    font-size: 12px;
+    margin-top: 2px;
+  }
+  .card h2 {
+    font-size: 13px;
+    margin-bottom: 10px;
+    color: var(--accent);
+  }
+  ul.tasks { list-style: none; }
+  ul.tasks li {
+    padding: 4px 0;
+    color: var(--text);
+    font-size: 13px;
+  }
+  ul.tasks li.done { color: var(--dim); text-decoration: line-through; }
+  ul.tasks li::before {
+    content: "☐ ";
+    color: var(--dim);
+    margin-right: 6px;
+  }
+  ul.tasks li.done::before {
+    content: "☑ ";
+    color: var(--green);
+  }
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .stat-row:last-child { border-bottom: none; }
+  .stat-label { color: var(--dim); }
+  .stat-value { color: var(--text); font-weight: 500; }
+  .streak { color: var(--accent); }
+  .case-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0;
+    font-size: 12px;
+  }
+  .case-row .status { color: var(--dim); font-size: 11px; }
+  .case-row .name { color: var(--text); }
+  .case-row.done .name { color: var(--green); }
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    color: var(--dim);
+    font-size: 11px;
+    padding-top: 4px;
+  }
+  .footer a {
+    color: var(--blue);
+    text-decoration: none;
+  }
+  .footer a:hover { text-decoration: underline; }
+  .pill {
+    display: inline-block;
+    background: var(--border);
+    color: var(--text);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 10px;
+    margin-left: 6px;
+  }
+  .pill.green { background: rgba(16, 185, 129, 0.2); color: var(--green); }
+  .pill.amber { background: rgba(245, 158, 11, 0.2); color: var(--accent); }
+  .pill.red { background: rgba(239, 68, 68, 0.2); color: var(--red); }
+  .note {
+    color: var(--dim);
+    font-size: 11px;
+    margin-top: 8px;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+<div class="grid">
+
+  <header class="header">
+    <h1>Pre-Course Day 0 <span class="pill amber">基礎設施期</span></h1>
+    <div class="meta">2026-04-29 Wed · 距離 5/13 開課 14 天 · 距離結業 9/1 125 天</div>
+  </header>
+
+  <section class="card">
+    <h2>今日 3 任務</h2>
+    <ul class="tasks">
+      <li class="done">解壓 handoff zip + 建本地 repo</li>
+      <li class="done">寫 README + CLAUDE.md + 5 個案例研究殼</li>
+      <li class="done">Notion DB 整理（3 留 1 砍 + Daily Log 加練習題卡關欄）</li>
+      <li class="done">gh auth + 建 public repo + 第一個 commit 推上去</li>
+      <li>晚上：寫 Day 0 Daily Log 進 Notion</li>
+    </ul>
+    <div class="note">明天 Day 1（4/30 週四）：開發環境裝機 — JDK 21 / IntelliJ / Docker+PostgreSQL / DBeaver / Bruno / Node 20</div>
+  </section>
+
+  <section class="card">
+    <h2>本週主題</h2>
+    <div class="stat-row">
+      <span class="stat-label">階段</span>
+      <span class="stat-value">Pre-Course Phase 1（4/29–5/1）</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">焦點</span>
+      <span class="stat-value">基礎設施 + 環境</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">巨匠對應</span>
+      <span class="stat-value">尚未開課（自學期）</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">5/1 勞動節</span>
+      <span class="stat-value" style="color: var(--dim)">不在家 · 跳過</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>能量條</h2>
+    <div class="stat-row">
+      <span class="stat-label">連續 commit</span>
+      <span class="stat-value streak">🔥 1 天</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">距離 5/13 開課</span>
+      <span class="stat-value">14 天</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">距離結業 9/1</span>
+      <span class="stat-value">125 天</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">Total commits</span>
+      <span class="stat-value">1</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>案例研究 0 / 5</h2>
+    <div class="case-row"><span class="name">Binance</span><span class="status">未開始 · W1–3</span></div>
+    <div class="case-row"><span class="name">Coinbase</span><span class="status">未開始 · W4–6</span></div>
+    <div class="case-row"><span class="name">Bybit</span><span class="status">未開始 · W7–9</span></div>
+    <div class="case-row"><span class="name">OKX</span><span class="status">未開始 · W10–12</span></div>
+    <div class="case-row"><span class="name">Bitget</span><span class="status">未開始 · W13–15</span></div>
+    <div class="note">第一份 Binance 預計 5/5（Day 6）動工</div>
+  </section>
+
+  <footer class="footer">
+    <span>
+      <a href="https://github.com/pizzacatkkkkk/crypto-exchange-growth-ops-dashboard" target="_blank">GitHub repo ↗</a>
+      &nbsp;·&nbsp;
+      <a href="https://www.notion.so/Java-CEX-3514fcb9cdd081768826dcdbc9c72ecb" target="_blank">Notion 作戰中心 ↗</a>
+    </span>
+    <span>更新於 2026-04-29 · Claude Code 重新生成</span>
+  </footer>
+
+</div>
+</body>
+</html>
