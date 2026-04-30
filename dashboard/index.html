@@ -26,90 +26,202 @@
     color: var(--text);
     font-size: 14px;
     line-height: 1.6;
-    padding: 16px;
+    padding: 18px;
     overflow: hidden;
   }
   .grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: auto 1fr 1fr auto;
-    gap: 12px;
-    height: calc(100vh - 32px);
+    gap: 14px;
+    height: calc(100vh - 36px);
     max-width: 1400px;
     margin: 0 auto;
   }
-  .header { grid-column: 1 / -1; }
+  .header { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: flex-end; }
   .footer { grid-column: 1 / -1; }
   .card {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 14px 18px;
+    border-radius: 8px;
+    padding: 18px 22px;
     overflow: hidden;
-  }
-  .label {
-    color: var(--dim);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 8px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
   }
   h1, h2 {
-    font-weight: 500;
+    font-weight: 600;
   }
   .header h1 {
-    font-size: 20px;
+    font-size: 32px;
     color: var(--text);
+    letter-spacing: -0.01em;
   }
   .header .meta {
     color: var(--dim);
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  .header .clock {
+    font-size: 22px;
+    color: var(--accent);
+    font-weight: 500;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .header .clock .date {
+    color: var(--dim);
     font-size: 13px;
-    margin-top: 4px;
+    margin-top: 3px;
   }
   .card h2 {
-    font-size: 14px;
-    margin-bottom: 10px;
+    font-size: 19px;
+    margin-bottom: 14px;
     color: var(--accent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
-  ul.tasks { list-style: none; }
+  .progress-pill {
+    background: var(--border);
+    color: var(--dim);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 3px 11px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+  .progress-pill.full { background: rgba(16, 185, 129, 0.18); color: var(--green); }
+
+  /* Tasks */
+  ul.tasks { list-style: none; flex: 1; overflow-y: auto; }
   ul.tasks li {
-    padding: 5px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 0;
     color: var(--text);
     font-size: 14px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.15s;
+  }
+  ul.tasks li:hover { color: var(--accent); }
+  ul.tasks li .check {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--dim);
+    border-radius: 4px;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--green);
+    transition: all 0.15s;
   }
   ul.tasks li.done { color: var(--dim); text-decoration: line-through; }
-  ul.tasks li::before {
-    content: "☐ ";
-    color: var(--dim);
-    margin-right: 6px;
+  ul.tasks li.done .check {
+    background: var(--green);
+    border-color: var(--green);
+    color: #0d0d0f;
   }
-  ul.tasks li.done::before {
-    content: "☑ ";
-    color: var(--green);
-  }
+  ul.tasks li.done .check::before { content: "✓"; }
+
   .stat-row {
     display: flex;
     justify-content: space-between;
-    padding: 6px 0;
+    padding: 8px 0;
     border-bottom: 1px dashed var(--border);
   }
   .stat-row:last-child { border-bottom: none; }
-  .stat-label { color: var(--dim); }
-  .stat-value { color: var(--text); font-weight: 500; }
+  .stat-label { color: var(--dim); font-size: 14px; }
+  .stat-value { color: var(--text); font-weight: 500; font-size: 15px; }
   .streak { color: var(--accent); }
+
   .case-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 5px 0;
-    font-size: 13px;
+    padding: 7px 0;
+    font-size: 14px;
+    border-bottom: 1px dashed var(--border);
+    cursor: pointer;
+    transition: padding-left 0.15s;
   }
+  .case-row:last-child { border-bottom: none; }
+  .case-row:hover { padding-left: 5px; color: var(--accent); }
   .case-row .status { color: var(--dim); font-size: 12px; }
-  .case-row .name { color: var(--text); }
+  .case-row .name { color: var(--text); font-weight: 500; }
   .case-row.done .name { color: var(--green); }
+
+  /* Practice */
+  .practice {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .practice .question {
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .practice .question:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .practice .qtext {
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .practice .qtext .qnum {
+    color: var(--dim);
+    font-weight: 400;
+    margin-right: 6px;
+  }
+  .practice .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 10px;
+    margin: 4px 0;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text);
+    transition: all 0.15s;
+  }
+  .practice .opt:hover { border-color: var(--accent); }
+  .practice .opt.locked { cursor: default; }
+  .practice .opt.locked:hover { border-color: var(--border); }
+  .practice .opt.correct { border-color: var(--green); background: rgba(16, 185, 129, 0.1); color: var(--green); }
+  .practice .opt.wrong { border-color: var(--red); background: rgba(239, 68, 68, 0.1); color: var(--red); }
+  .practice .opt .marker {
+    color: var(--dim);
+    font-weight: 600;
+    flex: 0 0 16px;
+  }
+  .practice .opt.correct .marker { color: var(--green); }
+  .practice .opt.wrong .marker { color: var(--red); }
+  .practice .explain {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--dim);
+    padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 2px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+    line-height: 1.6;
+    display: none;
+  }
+  .practice .explain.show { display: block; }
+
   .footer {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     color: var(--dim);
     font-size: 12px;
     padding-top: 4px;
@@ -119,64 +231,86 @@
     text-decoration: none;
   }
   .footer a:hover { text-decoration: underline; }
+
   .pill {
     display: inline-block;
     background: var(--border);
     color: var(--text);
-    padding: 2px 7px;
-    border-radius: 3px;
-    font-size: 11px;
-    margin-left: 6px;
+    padding: 4px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-left: 12px;
+    vertical-align: 5px;
   }
   .pill.green { background: rgba(16, 185, 129, 0.2); color: var(--green); }
   .pill.amber { background: rgba(245, 158, 11, 0.2); color: var(--accent); }
   .pill.red { background: rgba(239, 68, 68, 0.2); color: var(--red); }
+
   .note {
     color: var(--dim);
     font-size: 12px;
-    margin-top: 10px;
+    margin-top: 12px;
     font-style: italic;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
   }
+
+  .reset-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--dim);
+    font-family: inherit;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-right: 8px;
+  }
+  .reset-btn:hover { border-color: var(--red); color: var(--red); }
+
+  /* Scrollbar */
+  *::-webkit-scrollbar { width: 6px; }
+  *::-webkit-scrollbar-track { background: transparent; }
+  *::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
 </style>
 </head>
 <body>
 <div class="grid">
 
   <header class="header">
-    <h1>Pre-Course Day 0 <span class="pill amber">基礎設施期</span></h1>
-    <div class="meta">2026-04-29 Wed · 距離 5/13 開課 14 天 · 距離結業 9/1 125 天</div>
+    <div>
+      <h1>Pre-Course Day 0 <span class="pill amber">基礎設施期</span></h1>
+      <div class="meta">距離 5/13 開課 <strong style="color: var(--text)" id="days-to-start-h">14</strong> 天 · 距離結業 9/1 <strong style="color: var(--text)" id="days-to-end-h">125</strong> 天</div>
+    </div>
+    <div class="clock">
+      <div id="clock">--:--:--</div>
+      <div class="date" id="today-date">2026-04-29 Wed</div>
+    </div>
   </header>
 
   <section class="card">
-    <h2>今日 3 任務</h2>
-    <ul class="tasks">
-      <li class="done">解壓 handoff zip + 建本地 repo</li>
-      <li class="done">寫 README + CLAUDE.md + 5 個案例研究殼</li>
-      <li class="done">Notion DB 整理（3 留 1 砍 + Daily Log 加練習題卡關欄）</li>
-      <li class="done">gh auth + 建 public repo + 第一個 commit 推上去</li>
-      <li>晚上：寫 Day 0 Daily Log 進 Notion</li>
+    <h2>
+      <span>今日任務</span>
+      <span class="progress-pill" id="task-progress">0 / 5</span>
+    </h2>
+    <ul class="tasks" id="task-list" data-day="2026-04-29">
+      <li data-id="t1"><span class="check"></span><span>解壓 handoff zip + 建本地 repo</span></li>
+      <li data-id="t2"><span class="check"></span><span>寫 README + CLAUDE.md + 5 個案例研究殼</span></li>
+      <li data-id="t3"><span class="check"></span><span>Notion DB 整理（3 留 1 砍 + Daily Log 加練習題卡關欄）</span></li>
+      <li data-id="t4"><span class="check"></span><span>gh auth + 建 public repo + 第一個 commit 推上去</span></li>
+      <li data-id="t5"><span class="check"></span><span>晚上：寫 Day 0 Daily Log 進 Notion</span></li>
     </ul>
     <div class="note">明天 Day 1（4/30 週四）：開發環境裝機 — JDK 21 / IntelliJ / Docker+PostgreSQL / DBeaver / Bruno / Node 20</div>
   </section>
 
   <section class="card">
-    <h2>本週主題</h2>
-    <div class="stat-row">
-      <span class="stat-label">階段</span>
-      <span class="stat-value">Pre-Course Phase 1（4/29–5/1）</span>
-    </div>
-    <div class="stat-row">
-      <span class="stat-label">焦點</span>
-      <span class="stat-value">基礎設施 + 環境</span>
-    </div>
-    <div class="stat-row">
-      <span class="stat-label">巨匠對應</span>
-      <span class="stat-value">尚未開課（自學期）</span>
-    </div>
-    <div class="stat-row">
-      <span class="stat-label">5/1 勞動節</span>
-      <span class="stat-value" style="color: var(--dim)">不在家 · 跳過</span>
-    </div>
+    <h2>
+      <span>今日練習 · CEX 暖身</span>
+      <span class="progress-pill" id="practice-progress">0 / 3</span>
+    </h2>
+    <div class="practice" id="practice-area"></div>
   </section>
 
   <section class="card">
@@ -187,26 +321,32 @@
     </div>
     <div class="stat-row">
       <span class="stat-label">距離 5/13 開課</span>
-      <span class="stat-value">14 天</span>
+      <span class="stat-value" id="days-to-start">14 天</span>
     </div>
     <div class="stat-row">
       <span class="stat-label">距離結業 9/1</span>
-      <span class="stat-value">125 天</span>
+      <span class="stat-value" id="days-to-end">125 天</span>
     </div>
     <div class="stat-row">
       <span class="stat-label">Total commits</span>
-      <span class="stat-value">1</span>
+      <span class="stat-value">3</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">練習答對率</span>
+      <span class="stat-value" id="practice-accuracy">— / —</span>
     </div>
   </section>
 
   <section class="card">
-    <h2>案例研究 0 / 5</h2>
-    <div class="case-row"><span class="name">Binance</span><span class="status">未開始 · W1–3</span></div>
-    <div class="case-row"><span class="name">Coinbase</span><span class="status">未開始 · W4–6</span></div>
-    <div class="case-row"><span class="name">Bybit</span><span class="status">未開始 · W7–9</span></div>
-    <div class="case-row"><span class="name">OKX</span><span class="status">未開始 · W10–12</span></div>
-    <div class="case-row"><span class="name">Bitget</span><span class="status">未開始 · W13–15</span></div>
-    <div class="note">第一份 Binance 預計 5/5（Day 6）動工</div>
+    <h2>
+      <span>案例研究</span>
+      <span class="progress-pill">0 / 5</span>
+    </h2>
+    <div class="case-row" onclick="window.open('../docs/case-studies/binance.md')"><span class="name">Binance</span><span class="status">未開始 · W1–3</span></div>
+    <div class="case-row" onclick="window.open('../docs/case-studies/coinbase.md')"><span class="name">Coinbase</span><span class="status">未開始 · W4–6</span></div>
+    <div class="case-row" onclick="window.open('../docs/case-studies/bybit.md')"><span class="name">Bybit</span><span class="status">未開始 · W7–9</span></div>
+    <div class="case-row" onclick="window.open('../docs/case-studies/okx.md')"><span class="name">OKX</span><span class="status">未開始 · W10–12</span></div>
+    <div class="case-row" onclick="window.open('../docs/case-studies/bitget.md')"><span class="name">Bitget</span><span class="status">未開始 · W13–15</span></div>
   </section>
 
   <footer class="footer">
@@ -215,9 +355,182 @@
       &nbsp;·&nbsp;
       <a href="https://www.notion.so/Java-CEX-3514fcb9cdd081768826dcdbc9c72ecb" target="_blank">Notion 作戰中心 ↗</a>
     </span>
-    <span>更新於 2026-04-29 · Claude Code 重新生成</span>
+    <span>
+      <button class="reset-btn" onclick="resetTasks()">重置任務</button>
+      <button class="reset-btn" onclick="resetPractice()">重做練習</button>
+    </span>
   </footer>
 
 </div>
+
+<script>
+  /* ===== 即時時鐘 ===== */
+  function updateClock() {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const ss = String(now.getSeconds()).padStart(2, '0');
+    document.getElementById('clock').textContent = `${hh}:${mm}:${ss}`;
+    const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${weekdays[now.getDay()]}`;
+    document.getElementById('today-date').textContent = dateStr;
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+
+  /* ===== 距離天數即時計算 ===== */
+  function updateCountdowns() {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const start = new Date('2026-05-13');
+    const end = new Date('2026-09-01');
+    const days = (target) => Math.max(0, Math.ceil((target - today) / 86400000));
+    const ds = days(start), de = days(end);
+    document.getElementById('days-to-start').textContent = ds + ' 天';
+    document.getElementById('days-to-end').textContent = de + ' 天';
+    document.getElementById('days-to-start-h').textContent = ds;
+    document.getElementById('days-to-end-h').textContent = de;
+  }
+  updateCountdowns();
+
+  /* ===== 任務打勾 ===== */
+  const taskList = document.getElementById('task-list');
+  const day = taskList.dataset.day;
+  const taskKey = `cex-tasks-${day}`;
+  const taskState = JSON.parse(localStorage.getItem(taskKey) || '{}');
+
+  function refreshTaskProgress() {
+    const items = taskList.querySelectorAll('li');
+    const done = taskList.querySelectorAll('li.done').length;
+    const pill = document.getElementById('task-progress');
+    pill.textContent = `${done} / ${items.length}`;
+    pill.classList.toggle('full', done === items.length);
+  }
+
+  taskList.querySelectorAll('li').forEach(li => {
+    const id = li.dataset.id;
+    if (taskState[id]) li.classList.add('done');
+    li.addEventListener('click', () => {
+      li.classList.toggle('done');
+      taskState[id] = li.classList.contains('done');
+      localStorage.setItem(taskKey, JSON.stringify(taskState));
+      refreshTaskProgress();
+    });
+  });
+  refreshTaskProgress();
+
+  function resetTasks() {
+    if (!confirm('重置今天所有打勾？')) return;
+    localStorage.removeItem(taskKey);
+    taskList.querySelectorAll('li').forEach(li => li.classList.remove('done'));
+    refreshTaskProgress();
+  }
+
+  /* ===== 今日練習 (MCQ) ===== */
+  const TODAY_QUESTIONS = [
+    {
+      id: 'q1',
+      q: '什麼是 KYC？為什麼交易所要做 KYC？',
+      opts: [
+        { k: 'A', t: 'Keep Your Crypto，提醒用戶保護資產的口號' },
+        { k: 'B', t: 'Know Your Customer，身份驗證流程，用來符合法規與防洗錢' },
+        { k: 'C', t: '一種錢包技術' },
+        { k: 'D', t: '交易所給高頻用戶的等級' },
+      ],
+      ans: 'B',
+      explain: 'KYC = Know Your Customer。交易所必須驗證用戶身份（護照、地址證明）來符合各國 AML/CFT 法規，避免被當作洗錢通道。在 Growth Ops 視角，KYC 是漏斗最大的 drop-off 點之一，所以 onboarding 設計要在「合規嚴格」與「用戶友善」之間取得平衡。',
+    },
+    {
+      id: 'q2',
+      q: '為什麼大部分交易所「Maker 手續費」比「Taker 手續費」低？',
+      opts: [
+        { k: 'A', t: 'Maker 是 VIP，Taker 是新手，所以收費不同' },
+        { k: 'B', t: 'Maker 在訂單簿掛單、提供流動性；Taker 吃單、消耗流動性。交易所獎勵流動性提供者' },
+        { k: 'C', t: '只是行銷術語，實際成本一樣' },
+        { k: 'D', t: 'Taker 通常用 API，所以收費較高' },
+      ],
+      ans: 'B',
+      explain: 'Maker（造市者）下的是限價單、留在訂單簿等成交，提供市場流動性；Taker（吃單者）下的是市價單或越過訂單簿的限價單，立即成交、消耗流動性。沒有 Maker 就沒有市場深度，所以交易所用較低甚至負費率（rebate）獎勵 Maker。這是 Trading Campaign Ops 的核心知識：要怎麼透過費率設計引導用戶成為 Maker。',
+    },
+    {
+      id: 'q3',
+      q: '一個用戶完成這條路徑：註冊 → KYC → 入金 → 第一筆現貨交易。在 Growth Ops 通常會把哪一步定義為「Activation（活化）」？',
+      opts: [
+        { k: 'A', t: '註冊完成，因為從那刻起進入用戶資料庫' },
+        { k: 'B', t: 'KYC 通過，因為通過合規審查才算合法用戶' },
+        { k: 'C', t: '第一次入金，因為錢進來了' },
+        { k: 'D', t: '第一筆交易完成，因為這是用戶真正使用交易所核心功能、開始產生手續費收入的時點' },
+      ],
+      ans: 'D',
+      explain: '註冊 / KYC / 入金都是漏斗階段，但 Activation 通常定義為「用戶完成核心動作 + 開始產生收入」。對 CEX 來說 = 第一筆交易（First Trade）。這個定義決定整個 Growth Funnel 的最終轉化指標，也決定獎勵應該在哪個節點發放（給入金獎勵 vs 給首交獎勵，效果差很多）。',
+    },
+  ];
+
+  const practiceArea = document.getElementById('practice-area');
+  const practiceKey = `cex-practice-${day}`;
+  const practiceState = JSON.parse(localStorage.getItem(practiceKey) || '{}');
+
+  function renderPractice() {
+    practiceArea.innerHTML = '';
+    TODAY_QUESTIONS.forEach((Q, idx) => {
+      const block = document.createElement('div');
+      block.className = 'question';
+      const qtext = document.createElement('div');
+      qtext.className = 'qtext';
+      qtext.innerHTML = `<span class="qnum">Q${idx + 1}.</span>${Q.q}`;
+      block.appendChild(qtext);
+
+      const answered = practiceState[Q.id];
+
+      Q.opts.forEach(o => {
+        const opt = document.createElement('div');
+        opt.className = 'opt';
+        opt.innerHTML = `<span class="marker">${o.k}.</span><span>${o.t}</span>`;
+        if (answered) {
+          opt.classList.add('locked');
+          if (o.k === Q.ans) opt.classList.add('correct');
+          if (o.k === answered && answered !== Q.ans) opt.classList.add('wrong');
+        }
+        opt.addEventListener('click', () => {
+          if (practiceState[Q.id]) return;
+          practiceState[Q.id] = o.k;
+          localStorage.setItem(practiceKey, JSON.stringify(practiceState));
+          renderPractice();
+        });
+        block.appendChild(opt);
+      });
+
+      const explain = document.createElement('div');
+      explain.className = 'explain';
+      if (answered) {
+        explain.classList.add('show');
+        const ok = answered === Q.ans;
+        explain.innerHTML = (ok ? '✓ 答對 — ' : '✗ 答錯（正解 ' + Q.ans + '）— ') + Q.explain;
+      }
+      block.appendChild(explain);
+      practiceArea.appendChild(block);
+    });
+    refreshPracticeProgress();
+  }
+
+  function refreshPracticeProgress() {
+    const total = TODAY_QUESTIONS.length;
+    const done = TODAY_QUESTIONS.filter(q => practiceState[q.id]).length;
+    const correct = TODAY_QUESTIONS.filter(q => practiceState[q.id] === q.ans).length;
+    const pill = document.getElementById('practice-progress');
+    pill.textContent = `${done} / ${total}`;
+    pill.classList.toggle('full', done === total);
+    document.getElementById('practice-accuracy').textContent = done > 0 ? `${correct} / ${done}` : '— / —';
+  }
+
+  function resetPractice() {
+    if (!confirm('重做今天所有練習？')) return;
+    localStorage.removeItem(practiceKey);
+    Object.keys(practiceState).forEach(k => delete practiceState[k]);
+    renderPractice();
+  }
+
+  renderPractice();
+</script>
 </body>
 </html>

@@ -54,3 +54,7 @@ coverage/
 tmp/
 *.tmp
 .cache/
+
+# Playbook staging (private working drafts, never publish)
+docs/_playbook-staging/
+docs/playbook/_private/
